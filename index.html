@@ -6,15 +6,15 @@
 <title>Yukesh ♾️ Monika</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
-body{background:#fdf6e3;color:#4a2c00;text-align:center}
+body{background:#2b0000;color:#4a2c00;text-align:center}
 .cover{height:100vh;background:url('couple.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:20px;position:relative}
-.cover::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.cover::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .cover>*{position:relative;z-index:1}
 .cover h1{font-size:44px;text-shadow:0 2px 10px #000}
-.btn{background:#FFD700;padding:15px 32px;border:none;border-radius:30px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+.btn{background:linear-gradient(135deg,#FFD700,#B8860B);color:#4A0000;padding:15px 32px;border:2px solid #fff;border-radius:30px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,0.8)}
 #main{display:none}
 .door-wrap{height:100vh;position:relative;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;color:#fff}
-.door{position:absolute;top:0;width:50%;height:100%;background:#7a4a00;transition:transform 1.2s ease;z-index:2;display:flex;align-items:center;justify-content:center;font-size:40px}
+.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#4A0000,#7a4a00);transition:transform 1.2s ease;z-index:2;display:flex;align-items:center;justify-content:center;font-size:40px}
 .left{left:0;border-right:3px solid #FFD700}
 .right{right:0;border-left:3px solid #FFD700}
 .open .left{transform:translateX(-100%)}
@@ -25,6 +25,9 @@ body{background:#fdf6e3;color:#4a2c00;text-align:center}
 .scratch{position:relative;width:280px;height:120px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;overflow:hidden}
 .scratch-cover{position:absolute;inset:0;background:#c9a227;display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
 .revealed .scratch-cover{opacity:0;pointer-events:none}
+#musicBtn{position:fixed;bottom:85px;right:15px;background:linear-gradient(135deg,#FFD700,#FFAA00,#B8860B,#FFD700);color:#4A0000;border:2px solid #fff;padding:13px 18px;border-radius:50px;font-size:15px;font-weight:bold;z-index:999;box-shadow:0 0 22px rgba(255,215,0,0.9),0 5px 15px rgba(0,0,0,0.4);cursor:pointer}
+#countBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#4A0000,#800000,#4A0000);color:#FFD700;padding:12px 10px;z-index:998;border-top:2px solid #FFD700;text-align:center}
+#countdown{font-size:22px;font-weight:bold;font-family:monospace;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -34,6 +37,7 @@ body{background:#fdf6e3;color:#4a2c00;text-align:center}
 <p>to celebrate with us</p>
 <button class="btn" onclick="openDoor()">OPEN INVITATION ✨</button>
 <p style="font-size:13px;margin-top:10px">Tap to open the doors</p>
+<p style="font-size:16px;margin-top:15px;background:rgba(0,0,0,0.5);display:inline-block;padding:8px 15px;border-radius:20px;border:1px solid #FFD700">📅 DEC 14 - SUNDAY | 12 PM</p>
 </div>
 <div id="main">
 <div class="door-wrap" id="doorWrap">
@@ -57,7 +61,7 @@ body{background:#fdf6e3;color:#4a2c00;text-align:center}
 <h2>Our Special Date</h2>
 <p>Scratch to reveal</p>
 <div class="scratch" onclick="this.classList.add('revealed')">
-<div>DEC 14 - SUNDAY<br>12 PM to 1:30 PM</div>
+<div>DEC 14 - SUNDAY<br>12 PM to 1:30 PM<br>📅 14.12.2025</div>
 <div class="scratch-cover">✨ Scratch Here ✨</div>
 </div>
 <p><b>Yukesh SP ❤️ Monika S</b><br><a href="https://maps.app.goo.gl/8cRQCdro4wGRm4QM7" target="_blank">📍 View Location</a></p>
@@ -68,15 +72,94 @@ body{background:#fdf6e3;color:#4a2c00;text-align:center}
 <p style="font-size:26px;font-weight:bold">Y ♾️ M</p>
 <p>Two hearts, One fingerprint,<br>Forever together.</p>
 </div>
-<p style="padding:20px">Made with ❤️ for Yukesh & Monika</p>
+<div class="card" style="background:linear-gradient(135deg,#4A0000,#800000);color:#FFD700;border:2px solid #FFD700">
+<h2 style="color:#FFD700">💍 Engagement Countdown 💍</h2>
+<p style="font-size:20px;margin-top:10px" id="countdown2">Loading...</p>
+<p style="font-size:13px;opacity:0.8;margin-top:5px">Days : Hours : Mins : Secs</p>
 </div>
+<p style="padding:20px;padding-bottom:90px;color:#FFD700">Made with ❤️ for Yukesh & Monika</p>
+</div>
+
+<!-- BGM - AUTO PLAY + LOOP -->
+<audio id="bgm" autoplay loop playsinline preload="auto">
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">✨ 🎵 Music Play pannu ✨</button>
+
+<div id="countBar">
+<div style="font-size:12px;letter-spacing:2px">💛 DEC 14 - ENGAGEMENT IN 💛</div>
+<div id="countdown">00d : 00h : 00m : 00s</div>
+</div>
+
 <script>
+let isPlaying = false;
+let audio = document.getElementById('bgm');
+
+function startMusic(){
+  if(isPlaying) return;
+  audio.play().then(()=>{
+    isPlaying = true;
+    document.getElementById('musicBtn').innerHTML = '⏸️ Music Pause pannu';
+  }).catch(()=>{});
+}
+
+// Link open pannadhum play aaga try pannum
+window.addEventListener('load', ()=>{
+  startMusic();
+  // 500ms kazhichu thirumba try pannum
+  setTimeout(startMusic, 500);
+});
+
+// Enga touch pannalum play aagum - Phone block-a bypass panna
+document.addEventListener('touchstart', startMusic, {once:false});
+document.addEventListener('click', startMusic, {once:false});
+
+// Paatu mudinja thirumba first la irundhu
+audio.addEventListener('ended', ()=>{
+  audio.currentTime = 0;
+  audio.play();
+});
+
 function openDoor(){
 document.getElementById('cover').style.display='none';
 document.getElementById('main').style.display='block';
+startMusic();
 setTimeout(()=>{document.getElementById('doorWrap').classList.add('open')},300);
 setTimeout(()=>{window.scrollTo({top:window.innerHeight,behavior:'smooth'})},1800);
 }
+
+function toggleMusic(){
+  if(!isPlaying){
+    audio.play();
+    document.getElementById('musicBtn').innerHTML = '⏸️ Music Pause pannu';
+    isPlaying = true;
+  } else {
+    audio.pause();
+    document.getElementById('musicBtn').innerHTML = '✨ 🎵 Music Play pannu ✨';
+    isPlaying = false;
+  }
+}
+
+let target = new Date("Dec 14, 2026 12:00:00").getTime();
+function updateCount(){
+  let now = new Date().getTime();
+  let diff = target - now;
+  if(diff < 0){
+    document.getElementById("countdown").innerHTML = "It's Time! ❤️";
+    document.getElementById("countdown2").innerHTML = "It's Time! ❤️";
+    return;
+  }
+  let d = Math.floor(diff / (1000*60*60*24));
+  let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+  let s = Math.floor((diff % (1000*60)) / 1000);
+  let txt = d + "d : " + h + "h : " + m + "m : " + s + "s";
+  document.getElementById("countdown").innerHTML = txt;
+  let el2 = document.getElementById("countdown2");
+  if(el2) el2.innerHTML = txt;
+}
+setInterval(updateCount, 1000);
+updateCount();
 </script>
 </body>
 </html>
