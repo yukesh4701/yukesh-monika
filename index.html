@@ -20,12 +20,14 @@ body{background:#2b0000;color:#4a2c00;text-align:center}
 .right{right:0;border-left:3px solid #FFD700}
 .open .left{transform:translateX(-100%)}
 .open .right{transform:translateX(100%)}
-.card{background:#fffdf5;border:2px solid #d4af37;border-radius:20px;padding:30px 20px;margin:20px auto;max-width:500px}
-.names{font-size:46px;color:#8b4513;line-height:1.2}
+.card{background:#fffdf5;border:2px solid #d4af37;border-radius:20px;padding:38px 24px;margin:24px auto;max-width:500px}
+.names{font-size:38px;color:#8b4513;line-height:1.4}
 .couple-img{width:100%;border-radius:15px;margin:15px 0;border:3px solid #d4af37}
 .kavidhai{font-size:19px;line-height:1.8;color:#6b2c2c;background:#fff8e1;border:1px dashed #d4af37;border-radius:12px;padding:15px;margin-top:15px}
-.family{font-size:16px;line-height:1.8;color:#5a3a00}
-.family b{color:#8b4513;font-size:18px}
+.family-box{background:#fff8e1;border:1px solid #e8d5a0;border-radius:14px;padding:18px 12px;margin:12px 0}
+.family-box b{color:#8b4513;font-size:19px;letter-spacing:0.5px}
+.family-box span{font-size:15px;color:#5a3a00;line-height:1.7}
+.divider{width:50px;height:1px;background:#d4af37;margin:22px auto}
 .scratch{position:relative;width:280px;height:120px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;overflow:hidden}
 .scratch-cover{position:absolute;inset:0;background:#c9a227;display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
 .revealed .scratch-cover{opacity:0;pointer-events:none}
@@ -38,7 +40,7 @@ body{background:#2b0000;color:#4a2c00;text-align:center}
 <p class="invite-tag">✨ THE WEDDING INVITATION ✨</p>
 <p style="font-size:16px;margin-top:20px;letter-spacing:2px">TOGETHER WITH OUR FAMILIES</p>
 <h1 style="margin-top:10px">Yukesh<br><span style="color:#FFD700;font-size:32px">♾️</span><br>Monika</h1>
-<p style="font-size:17px;margin-top:15px;line-height:1.5;max-width:320px">We joyfully invite you to<br>celebrate our Engagement<br>with love & blessings ❤️</p>
+<p style="font-size:17px;margin-top:15px;line-height:1.6;max-width:320px">Join us as we begin<br>our forever together ❤️</p>
 <p style="font-size:15px;margin-top:15px;background:rgba(0,0,0,0.5);display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #FFD700">📅 DEC 14 - SUNDAY | 12 PM</p>
 <button class="btn" onclick="openDoor()">OPEN INVITATION ✨</button>
 <p style="font-size:13px;margin-top:10px;opacity:0.9">Tap to open the doors</p>
@@ -52,23 +54,30 @@ body{background:#2b0000;color:#4a2c00;text-align:center}
 </div>
 
 <div class="card">
-<p style="letter-spacing:2px;font-size:13px">WITH THE BLESSINGS OF</p>
-<div class="family" style="margin-top:15px">
+<p style="letter-spacing:3px;font-size:12px;color:#8b4513">WITH THE BLESSINGS OF</p>
+<div class="divider"></div>
+
+<div class="family-box">
 <b>Yukesh</b><br>
-S/o Mr. Siva Kumar & Mrs. Priya<br><br>
-<b>Monika</b><br>
-D/o Mr. Sukumar & Mrs. Kavitha
+<span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span>
 </div>
-<p style="margin:18px 0 0;font-size:14px">We joyfully invite you to celebrate<br>the engagement of</p>
-<div class="names" style="margin-top:10px">Yukesh SP<br><span style="color:#d4af37">♾️</span><br>Monika S</div>
-<p style="margin-top:15px">SCROLL TO DISCOVER OUR STORY 💛</p>
+
+<div class="family-box">
+<b>Monika</b><br>
+<span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span>
+</div>
+
+<div class="divider"></div>
+<p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p>
+<div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#d4af37;font-size:28px">♾️</span><br>Monika S</div>
+<p style="margin-top:20px;font-size:12px;letter-spacing:1px">SCROLL TO DISCOVER OUR STORY 💛</p>
 </div>
 
 <div class="card">
 <h2>Together Forever ❤️</h2>
 <img src="couple.jpg" class="couple-img">
 <p style="font-size:26px;font-weight:bold">Yukesh SP ♾️ Monika S</p>
-<p>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p>
+<p style="line-height:1.6">Our journey begins here,<br>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p>
 <div class="kavidhai">
 எனக்காக பிறந்தவள் நீ,<br>
 உனக்காக வாழ்பவன் நான்,<br>
