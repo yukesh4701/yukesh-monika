@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yukesh ♾️ Monika - Wedding Invitation</title>
+<title>Yukesh ❤️ Monika - Wedding Invitation</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
 body{background:#02382A;color:#4a2c00;text-align:center}
@@ -15,11 +15,13 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 .btn{background:linear-gradient(135deg,#FFD700,#B8860B);color:#02382A;padding:15px 32px;border:2px solid #fff;border-radius:30px;font-size:18px;font-weight:bold;margin-top:22px;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,0.8)}
 #main{display:none}
 .door-wrap{height:100vh;position:relative;overflow:hidden;background:#011f17;display:flex;justify-content:center;align-items:center;color:#fff}
-.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#022E20,#065A40,#0A7A55);transition:transform 2.8s ease-in-out;z-index:2;display:flex;align-items:center;justify-content:center;font-size:40px}
+.door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#022E20,#065A40,#0A7A55);transition:transform 2.8s ease-in-out;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .left{left:0;border-right:4px solid #FFD700}
 .right{right:0;border-left:4px solid #FFD700}
 .open .left{transform:translateX(-100%)}
 .open .right{transform:translateX(100%)}
+.door-panel{width:62%;height:32%;border:3px solid #FFD700;border-radius:12px;background:rgba(255,215,0,0.12);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 20px rgba(0,0,0,0.4)}
+.door-knob{width:22px;height:22px;background:radial-gradient(circle,#FFF8B0,#FFD700,#B8860B);border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px #FFD700}
 .card{background:#fffdf5;border:2px solid #d4af37;border-radius:20px;padding:38px 24px;margin:24px auto;max-width:500px}
 .names{font-size:38px;color:#034C36;line-height:1.4}
 .couple-img{width:100%;border-radius:15px;margin:15px 0;border:3px solid #d4af37}
@@ -39,7 +41,7 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 <div class="cover" id="cover">
 <p class="invite-tag">✨ THE WEDDING INVITATION ✨</p>
 <p style="font-size:16px;margin-top:20px;letter-spacing:2px">TOGETHER WITH OUR FAMILIES</p>
-<h1 style="margin-top:10px">Yukesh<br><span style="color:#FFD700;font-size:32px">♾️</span><br>Monika</h1>
+<h1 style="margin-top:10px">Yukesh<br><span style="color:#FFD700;font-size:32px">❤️</span><br>Monika</h1>
 <p style="font-size:17px;margin-top:15px;line-height:1.6;max-width:320px">Join us as we begin<br>our forever together ❤️</p>
 <p style="font-size:15px;margin-top:15px;background:rgba(0,0,0,0.5);display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #FFD700">📅 DEC 14 - MONDAY | 12 PM</p>
 <button class="btn" onclick="openDoor()">OPEN INVITATION ✨</button>
@@ -48,9 +50,17 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 
 <div id="main">
 <div class="door-wrap" id="doorWrap">
-<div class="door left">🚪</div>
-<div class="door right">🚪</div>
-<div><h2 style="font-size:36px">Welcome 💛</h2><p>Yukesh ♾️ Monika</p></div>
+<div class="door left">
+<div class="door-panel"><span style="font-size:36px">👑</span></div>
+<div class="door-panel"><span style="font-size:28px;color:#FFD700">Y</span></div>
+<div style="display:flex;align-items:center;gap:10px"><div class="door-knob"></div><span style="font-size:12px;letter-spacing:2px;color:#FFD700">YUKESH</span></div>
+</div>
+<div class="door right">
+<div class="door-panel"><span style="font-size:36px">👑</span></div>
+<div class="door-panel"><span style="font-size:28px;color:#FFD700">M</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;letter-spacing:2px;color:#FFD700">MONIKA</span><div class="door-knob"></div></div>
+</div>
+<div><h2 style="font-size:36px">Welcome 💛</h2><p>Yukesh ❤️ Monika</p></div>
 </div>
 
 <div class="card">
@@ -69,14 +79,14 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 
 <div class="divider"></div>
 <p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p>
-<div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#d4af37;font-size:28px">♾️</span><br>Monika S</div>
+<div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#e91e63;font-size:28px">❤️</span><br>Monika S</div>
 <p style="margin-top:20px;font-size:12px;letter-spacing:1px">SCROLL TO DISCOVER OUR STORY 💛</p>
 </div>
 
 <div class="card">
 <h2>Together Forever ❤️</h2>
 <img src="couple.jpg" class="couple-img">
-<p style="font-size:26px;font-weight:bold">Yukesh SP ♾️ Monika S</p>
+<p style="font-size:26px;font-weight:bold">Yukesh SP ❤️ Monika S</p>
 <p style="line-height:1.6">Our journey begins here,<br>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p>
 <div class="kavidhai">
 எனக்காக பிறந்தவள் நீ,<br>
@@ -97,7 +107,7 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 <div class="card">
 <h2>Our Promise</h2>
 <p style="font-size:50px">💍</p>
-<p style="font-size:26px;font-weight:bold">Y ♾️ M</p>
+<p style="font-size:26px;font-weight:bold">Y ❤️ M</p>
 <p>Two hearts, One fingerprint,<br>Forever together.</p>
 </div>
 <div class="card" style="background:linear-gradient(135deg,#022E20,#065A40);color:#FFD700;border:2px solid #FFD700">
@@ -105,7 +115,7 @@ body{background:#02382A;color:#4a2c00;text-align:center}
 <p style="font-size:20px;margin-top:10px" id="countdown2">Loading...</p>
 <p style="font-size:13px;opacity:0.8;margin-top:5px">Days : Hours : Mins : Secs</p>
 </div>
-<p style="padding:20px;padding-bottom:90px;color:#FFD700;font-size:18px;font-weight:bold">With Love ❤️<br>Yukesh ♾️ Monika</p>
+<p style="padding:20px;padding-bottom:90px;color:#FFD700;font-size:18px;font-weight:bold">With Love ❤️<br>Yukesh ❤️ Monika</p>
 </div>
 
 <audio id="bgm" autoplay loop playsinline preload="auto">
