@@ -6,15 +6,17 @@
 <title>Yukesh ❤️ Monika - Wedding Invitation</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
-body{background:#022E20 url('bgi.JPG') center/cover fixed;color:#4a2c00;text-align:center;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:rgba(2,46,32,0.78);z-index:-1}
+body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 .cover{height:100vh;background:url('couple.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px;position:relative}
 .cover::before{content:'';position:absolute;inset:0;background:rgba(2,40,30,.62)}
 .cover>*{position:relative;z-index:1}
 .cover h1{font-size:46px;text-shadow:0 2px 15px #000;line-height:1.1}
 .cover .invite-tag{font-size:12px;letter-spacing:5px;border:1px solid #FFD700;padding:8px 18px;border-radius:20px;color:#FFD700;background:rgba(0,0,0,0.4)}
 .btn{background:linear-gradient(135deg,#FFD700,#B8860B);color:#02382A;padding:15px 32px;border:2px solid #fff;border-radius:30px;font-size:18px;font-weight:bold;margin-top:22px;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,0.8)}
-#main{display:none;position:relative}
+/* BACKGROUND AFTER WELCOME ONLY */
+#main{display:none;position:relative;background:#022E20 url('bgi.JPG') center/cover fixed}
+#main::before{content:'';position:fixed;inset:0;background:rgba(2,46,32,0.78);z-index:0;pointer-events:none}
+#main>*{position:relative;z-index:1}
 .door-wrap{height:100vh;position:relative;overflow:hidden;background:#011f17;display:flex;justify-content:center;align-items:center;color:#fff}
 .door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#022E20,#065A40,#0A7A55);transition:transform 2.8s ease-in-out;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .left{left:0;border-right:4px solid #FFD700}
@@ -36,7 +38,7 @@ body::before{content:'';position:fixed;inset:0;background:rgba(2,46,32,0.78);z-i
 .revealed .scratch-cover{opacity:0;pointer-events:none}
 #countBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#022E20,#065A40,#022E20);color:#FFD700;padding:12px 10px;z-index:998;border-top:2px solid #FFD700;text-align:center}
 #countdown{font-size:22px;font-weight:bold;font-family:monospace;letter-spacing:1px}
-.hearts{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;display:none}
 .heart{position:absolute;bottom:-30px;animation:flyUp linear infinite;opacity:0.9;text-shadow:0 0 10px #FFD700}
 .glitter{position:absolute;bottom:-10px;width:6px;height:6px;background:#FFD700;border-radius:50%;box-shadow:0 0 8px #FFD700;animation:flyUp linear infinite}
 @keyframes flyUp{0%{transform:translateY(0) translateX(0) rotate(0deg) scale(0.6);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh) translateX(30px) rotate(360deg) scale(1.2);opacity:0}}
@@ -75,7 +77,7 @@ window.addEventListener('load', ()=>{ startMusic(); setTimeout(startMusic,300); 
 document.addEventListener('touchstart', startMusic);
 document.addEventListener('click', startMusic);
 audio.addEventListener('ended', ()=>{ audio.currentTime=0; audio.play(); });
-function openDoor(){document.getElementById('cover').style.display='none';document.getElementById('main').style.display='block';startMusic();setTimeout(()=>{document.getElementById('doorWrap').classList.add('open')},500);setTimeout(()=>{window.scrollTo({top:window.innerHeight,behavior:'smooth'})},3200);}
+function openDoor(){document.getElementById('cover').style.display='none';document.getElementById('main').style.display='block';document.getElementById('hearts').style.display='block';startMusic();setTimeout(()=>{document.getElementById('doorWrap').classList.add('open')},500);setTimeout(()=>{window.scrollTo({top:window.innerHeight,behavior:'smooth'})},3200);}
 let target = new Date("Dec 14, 2026 12:00:00").getTime();
 function updateCount(){let now = new Date().getTime();let diff = target - now;if(diff < 0){ document.getElementById("countdown").innerHTML="It's Time! ❤️"; document.getElementById("countdown2").innerHTML="It's Time! ❤️"; return; }let d = Math.floor(diff/(1000*60*60*24));let h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));let m = Math.floor((diff%(1000*60*60))/(1000*60));let s = Math.floor((diff%(1000*60))/1000);let txt = d+"d : "+h+"h : "+m+"m : "+s+"s";document.getElementById("countdown").innerHTML=txt;let el2=document.getElementById("countdown2"); if(el2) el2.innerHTML=txt;}
 setInterval(updateCount,1000); updateCount();
