@@ -6,14 +6,16 @@
 <title>Yukesh ❤️ Monika - Wedding Invitation</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
-body{background:#4169E1;color:#4a2c00;text-align:center}
+body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 .cover{height:100vh;background:url('couple.jpg') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;padding:20px;position:relative}
 .cover::before{content:'';position:absolute;inset:0;background:rgba(2,40,30,.62)}
 .cover>*{position:relative;z-index:1}
 .cover h1{font-size:46px;text-shadow:0 2px 15px #000;line-height:1.1}
 .cover .invite-tag{font-size:12px;letter-spacing:5px;border:1px solid #FFD700;padding:8px 18px;border-radius:20px;color:#FFD700;background:rgba(0,0,0,0.4)}
 .btn{background:linear-gradient(135deg,#FFD700,#B8860B);color:#02382A;padding:15px 32px;border:2px solid #fff;border-radius:30px;font-size:18px;font-weight:bold;margin-top:22px;cursor:pointer;box-shadow:0 0 20px rgba(255,215,0,0.8)}
-#main{display:none}
+#main{display:none;position:relative;background:url('bgi.jpg') center/cover fixed}
+#main::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,46,32,0.82), rgba(2,46,32,0.88), rgba(1,31,23,0.92));z-index:0;pointer-events:none}
+#main>*{position:relative;z-index:1}
 .door-wrap{height:100vh;position:relative;overflow:hidden;background:#011f17;display:flex;justify-content:center;align-items:center;color:#fff}
 .door{position:absolute;top:0;width:50%;height:100%;background:linear-gradient(135deg,#022E20,#065A40,#0A7A55);transition:transform 2.8s ease-in-out;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .left{left:0;border-right:4px solid #FFD700}
@@ -22,7 +24,7 @@ body{background:#4169E1;color:#4a2c00;text-align:center}
 .open .right{transform:translateX(100%)}
 .door-panel{width:62%;height:32%;border:3px solid #FFD700;border-radius:12px;background:rgba(255,215,0,0.12);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 20px rgba(0,0,0,0.4)}
 .door-knob{width:22px;height:22px;background:radial-gradient(circle,#FFF8B0,#FFD700,#B8860B);border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px #FFD700}
-.card{background:#fffdf5;border:2px solid #d4af37;border-radius:20px;padding:38px 24px;margin:24px auto;max-width:500px}
+.card{background:#fffdf5;border:2px solid #d4af37;border-radius:20px;padding:38px 24px;margin:24px auto;max-width:500px;box-shadow:0 0 25px rgba(255,215,0,0.35)}
 .names{font-size:38px;color:#034C36;line-height:1.4}
 .couple-img{width:100%;border-radius:15px;margin:15px 0;border:3px solid #d4af37}
 .kavidhai{font-size:19px;line-height:1.8;color:#034C36;background:#fff8e1;border:1px dashed #d4af37;border-radius:12px;padding:15px;margin-top:15px}
@@ -35,9 +37,21 @@ body{background:#4169E1;color:#4a2c00;text-align:center}
 .revealed .scratch-cover{opacity:0;pointer-events:none}
 #countBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#022E20,#065A40,#022E20);color:#FFD700;padding:12px 10px;z-index:998;border-top:2px solid #FFD700;text-align:center}
 #countdown{font-size:22px;font-weight:bold;font-family:monospace;letter-spacing:1px}
+/* Floating Hearts + Glitter */
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.heart{position:absolute;bottom:-30px;animation:flyUp linear infinite;opacity:0.9;text-shadow:0 0 10px #FFD700}
+.glitter{position:absolute;bottom:-10px;width:6px;height:6px;background:#FFD700;border-radius:50%;box-shadow:0 0 8px #FFD700;animation:flyUp linear infinite}
+@keyframes flyUp{
+0%{transform:translateY(0) translateX(0) rotate(0deg) scale(0.6);opacity:0}
+10%{opacity:1}
+90%{opacity:1}
+100%{transform:translateY(-110vh) translateX(30px) rotate(360deg) scale(1.2);opacity:0}
+}
 </style>
 </head>
 <body>
+<div class="hearts" id="hearts"></div>
+
 <div class="cover" id="cover">
 <p class="invite-tag">✨ THE WEDDING INVITATION ✨</p>
 <p style="font-size:16px;margin-top:20px;letter-spacing:2px">TOGETHER WITH OUR FAMILIES</p>
@@ -66,17 +80,8 @@ body{background:#4169E1;color:#4a2c00;text-align:center}
 <div class="card">
 <p style="letter-spacing:3px;font-size:12px;color:#034C36">WITH THE BLESSINGS OF</p>
 <div class="divider"></div>
-
-<div class="family-box">
-<b>Yukesh</b><br>
-<span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span>
-</div>
-
-<div class="family-box">
-<b>Monika</b><br>
-<span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span>
-</div>
-
+<div class="family-box"><b>Yukesh</b><br><span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span></div>
+<div class="family-box"><b>Monika</b><br><span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span></div>
 <div class="divider"></div>
 <p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p>
 <div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#e91e63;font-size:28px">❤️</span><br>Monika S</div>
@@ -88,20 +93,12 @@ body{background:#4169E1;color:#4a2c00;text-align:center}
 <img src="couple.jpg" class="couple-img">
 <p style="font-size:26px;font-weight:bold">Yukesh SP ❤️ Monika S</p>
 <p style="line-height:1.6">Our journey begins here,<br>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p>
-<div class="kavidhai">
-எனக்காக பிறந்தவள் நீ,<br>
-உனக்காக வாழ்பவன் நான்,<br>
-இந்த பந்தம் தொடர,<br>
-உங்கள் ஆசிகள் வேண்டும்.
-</div>
+<div class="kavidhai">எனக்காக பிறந்தவள் நீ,<br>உனக்காக வாழ்பவன் நான்,<br>இந்த பந்தம் தொடர,<br>உங்கள் ஆசிகள் வேண்டும்.</div>
 </div>
 <div class="card">
 <h2>Our Special Date</h2>
 <p>Scratch to reveal</p>
-<div class="scratch" onclick="this.classList.add('revealed')">
-<div>DEC 14 - MONDAY<br>12 PM to 1:30 PM<br>📅 14.12.2026</div>
-<div class="scratch-cover">✨ Scratch Here ✨</div>
-</div>
+<div class="scratch" onclick="this.classList.add('revealed')"><div>DEC 14 - MONDAY<br>12 PM to 1:30 PM<br>📅 14.12.2026</div><div class="scratch-cover">✨ Scratch Here ✨</div></div>
 <p><b>Yukesh SP ❤️ Monika S</b><br><a href="https://maps.app.goo.gl/8cRQCdro4wGRm4QM7" target="_blank">📍 View Location</a></p>
 </div>
 <div class="card">
@@ -115,17 +112,12 @@ body{background:#4169E1;color:#4a2c00;text-align:center}
 <p style="font-size:20px;margin-top:10px" id="countdown2">Loading...</p>
 <p style="font-size:13px;opacity:0.8;margin-top:5px">Days : Hours : Mins : Secs</p>
 </div>
-<p style="padding:20px;padding-bottom:90px;color:#FFD700;font-size:18px;font-weight:bold">With Love ❤️<br>Yukesh ❤️ Monika</p>
+<p style="padding:20px;padding-bottom:90px;color:#FFD700;font-size:18px;font-weight:bold;text-shadow:0 0 10px #000">With Love ❤️<br>Yukesh ❤️ Monika</p>
 </div>
 
-<audio id="bgm" autoplay loop playsinline preload="auto">
-  <source src="bgm.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgm" autoplay loop playsinline preload="auto"><source src="bgm.mp3" type="audio/mpeg"></audio>
 
-<div id="countBar">
-<div style="font-size:12px;letter-spacing:2px">💛 DEC 14 - ENGAGEMENT IN 💛</div>
-<div id="countdown">00d : 00h : 00m : 00s</div>
-</div>
+<div id="countBar"><div style="font-size:12px;letter-spacing:2px">💛 DEC 14 - ENGAGEMENT IN 💛</div><div id="countdown">00d : 00h : 00m : 00s</div></div>
 
 <script>
 let audio = document.getElementById('bgm');
@@ -155,6 +147,29 @@ function updateCount(){
   let el2=document.getElementById("countdown2"); if(el2) el2.innerHTML=txt;
 }
 setInterval(updateCount,1000); updateCount();
+
+// Floating Hearts + Gold Glitter
+function createHearts(){
+  let container = document.getElementById('hearts');
+  let emojis = ['💛','💖','✨','❤️','💛','🌟'];
+  for(let i=0;i<28;i++){
+    let el = document.createElement('div');
+    if(i % 2 === 0){
+      el.className='heart';
+      el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.fontSize = (12 + Math.random()*18)+'px';
+    } else {
+      el.className='glitter';
+      el.style.width = (3+Math.random()*5)+'px';
+      el.style.height = el.style.width;
+    }
+    el.style.left = Math.random()*100+'%';
+    el.style.animationDuration = (4 + Math.random()*5)+'s';
+    el.style.animationDelay = (Math.random()*5)+'s';
+    container.appendChild(el);
+  }
+}
+createHearts();
 </script>
 </body>
 </html>
