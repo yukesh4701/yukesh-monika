@@ -35,8 +35,13 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 .family-box span{font-size:15px;color:#5a3a00;line-height:1.7}
 .divider{width:50px;height:1px;background:#d4af37;margin:22px auto}
 /* REAL SCRATCH */
-.scratch{position:relative;width:280px;height:130px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;touch-action:none}
-.scratch-text{font-size:16px;line-height:1.7;color:#034C36}
+.scratch{position:relative;width:280px;height:170px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;touch-action:none}
+.scratch-text{line-height:1.4;color:#034C36}
+.calendar{width:150px;background:#fff;border:2px solid #d4af37;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+.cal-top{background:#034C36;color:#FFD700;font-size:15px;letter-spacing:4px;padding:7px 0;font-weight:bold}
+.cal-day{font-size:52px;line-height:1.1;color:#034C36;font-weight:bold}
+.cal-week{font-size:12px;letter-spacing:2px;color:#5a3a00;padding-bottom:8px}
+.cal-time{font-size:13px;color:#034C36;margin-top:8px}
 #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
 #countBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#022E20,#065A40,#022E20);color:#FFD700;padding:12px 10px;z-index:998;border-top:2px solid #FFD700;text-align:center}
 #countdown{font-size:22px;font-weight:bold;font-family:monospace;letter-spacing:1px}
@@ -66,10 +71,17 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 <div class="card"><p style="letter-spacing:3px;font-size:12px;color:#034C36">WITH YOUR BLESSINGS</p><div class="divider"></div><div class="family-box"><b>Yukesh</b><br><span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span></div><div class="family-box"><b>Monika</b><br><span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span></div><div class="divider"></div><p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p><div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#e91e63;font-size:28px">❤️</span><br>Monika S</div><p style="margin-top:20px;font-size:12px;letter-spacing:1px">SCROLL TO DISCOVER OUR STORY 💛</p></div>
 <div class="card"><h2>Together Forever ❤️</h2><img src="couple.jpg" class="couple-img"><p style="font-size:26px;font-weight:bold">Yukesh SP ❤️ Monika S</p><p style="line-height:1.6">Our journey begins here,<br>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p><div class="kavidhai">எனக்காக பிறந்தவள் நீ,<br>உனக்காக வாழ்பவன் நான்,<br>இந்த பந்தம் தொடர,<br>உங்கள் ஆசிகள் வேண்டும்.</div></div>
 
-<div class="card"><h2>Our Special Date</h2><p>Scratch to reveal 👆<br><small style="color:#888">Viral vachu theikavum</small></p>
+<div class="card"><h2>Our Special Date</h2><p>Scratch to reveal 👆</p>
 <div class="scratch">
-<div class="scratch-text">DEC 14 - MONDAY<br>12 PM to 1:30 PM<br><span style="background:#034C36;color:#FFD700;padding:4px 12px;border-radius:20px;display:inline-block;margin-top:6px">DEC 14 • 14.12.2026</span></div>
-<canvas id="scratchCanvas" width="280" height="130"></canvas>
+<div class="scratch-text">
+<div class="calendar">
+<div class="cal-top">DECEMBER</div>
+<div class="cal-day">14</div>
+<div class="cal-week">MONDAY • 2026</div>
+</div>
+<div class="cal-time">12 PM to 1:30 PM<br>14.12.2026</div>
+</div>
+<canvas id="scratchCanvas" width="280" height="170"></canvas>
 </div>
 <p><b>Yukesh SP ❤️ Monika S</b><br><a href="https://maps.app.goo.gl/8cRQCdro4wGRm4QM7" target="_blank">📍 View Location</a></p></div>
 
@@ -92,20 +104,16 @@ function updateCount(){let now = new Date().getTime();let diff = target - now;if
 setInterval(updateCount,1000); updateCount();
 function createHearts(){let container = document.getElementById('hearts');let emojis = ['💛','💖','✨','❤️','💛','🌟'];for(let i=0;i<28;i++){let el = document.createElement('div');if(i % 2 === 0){el.className='heart';el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];el.style.fontSize = (12 + Math.random()*18)+'px';} else {el.className='glitter';el.style.width = (3+Math.random()*5)+'px';el.style.height = el.style.width;}el.style.left = Math.random()*100+'%';el.style.animationDuration = (4 + Math.random()*5)+'s';el.style.animationDelay = (Math.random()*5)+'s';container.appendChild(el);}}
 createHearts();
-
-// REAL SCRATCH - Viral vachu theikanum
 window.addEventListener('load', ()=>{
   let canvas = document.getElementById('scratchCanvas');
   if(!canvas) return;
   let ctx = canvas.getContext('2d');
   ctx.fillStyle = '#c9a227';
-  ctx.fillRect(0,0,280,130);
+  ctx.fillRect(0,0,280,170);
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 16px Georgia';
   ctx.textAlign = 'center';
-  ctx.fillText('✨ SCRATCH HERE ✨', 140, 65);
-  ctx.font = '12px Georgia';
-  ctx.fillText('Viral vachu theikavum', 140, 85);
+  ctx.fillText('✨ SCRATCH HERE ✨', 140, 88);
   ctx.globalCompositeOperation = 'destination-out';
   let isDrawing = false;
   function getPos(e){
@@ -121,11 +129,10 @@ window.addEventListener('load', ()=>{
     ctx.beginPath();
     ctx.arc(p.x, p.y, 18, 0, Math.PI*2);
     ctx.fill();
-    // 50% thechita full-a clear aagidum
-    let data = ctx.getImageData(0,0,280,130).data;
+    let data = ctx.getImageData(0,0,280,170).data;
     let cleared = 0;
     for(let i=3;i<data.length;i+=4){ if(data[i]===0) cleared++; }
-    if(cleared / (280*130) > 0.45){ canvas.style.transition='opacity .5s'; canvas.style.opacity='0'; setTimeout(()=>canvas.remove(),500); }
+    if(cleared / (280*170) > 0.45){ canvas.style.transition='opacity .5s'; canvas.style.opacity='0'; setTimeout(()=>canvas.remove(),500); }
   }
   canvas.addEventListener('mousedown', e=>{isDrawing=true; scratch(e);});
   canvas.addEventListener('mousemove', scratch);
