@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yukesh ❤️ Monika - Wedding Invitation</title>
+<title>Yukesh ❤️ Monika - Engagement Invitation</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
 body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
@@ -16,7 +16,6 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 #main{display:none;position:relative;background:#022E20 url('bgi.JPG') center top/cover no-repeat fixed}
 #main::before{content:'';position:fixed;inset:0;background:rgba(2,46,32,0.25);backdrop-filter:brightness(1.15);z-index:0;pointer-events:none}
 #main>*{position:relative;z-index:1}
-/* WELCOME PAGE LAYE BGI IMAGE */
 .door-wrap{height:100vh;position:relative;overflow:hidden;background:url('bgi.JPG') center/cover;display:flex;justify-content:center;align-items:center;color:#fff}
 .door-wrap::before{content:'';position:absolute;inset:0;background:rgba(2,46,32,0.35);z-index:0}
 .door-wrap>*{position:relative;z-index:1}
@@ -35,9 +34,10 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 .family-box b{color:#034C36;font-size:19px;letter-spacing:0.5px}
 .family-box span{font-size:15px;color:#5a3a00;line-height:1.7}
 .divider{width:50px;height:1px;background:#d4af37;margin:22px auto}
-.scratch{position:relative;width:280px;height:120px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer;overflow:hidden}
-.scratch-cover{position:absolute;inset:0;background:#c9a227;display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
-.revealed .scratch-cover{opacity:0;pointer-events:none}
+/* REAL SCRATCH */
+.scratch{position:relative;width:280px;height:130px;margin:20px auto;background:#FFD700;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;touch-action:none}
+.scratch-text{font-size:16px;line-height:1.7;color:#034C36}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
 #countBar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#022E20,#065A40,#022E20);color:#FFD700;padding:12px 10px;z-index:998;border-top:2px solid #FFD700;text-align:center}
 #countdown{font-size:22px;font-weight:bold;font-family:monospace;letter-spacing:1px}
 .hearts{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden;display:none}
@@ -49,11 +49,11 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 <body>
 <div class="hearts" id="hearts"></div>
 <div class="cover" id="cover">
-<p class="invite-tag">✨ THE WEDDING INVITATION ✨</p>
+<p class="invite-tag">✨ THE ENGAGEMENT INVITATION ✨</p>
 <p style="font-size:16px;margin-top:20px;letter-spacing:2px">TOGETHER WITH OUR FAMILIES</p>
 <h1 style="margin-top:10px">Yukesh<br><span style="color:#FFD700;font-size:32px">❤️</span><br>Monika</h1>
 <p style="font-size:17px;margin-top:15px;line-height:1.6;max-width:320px">Join us as we begin<br>our forever together ❤️</p>
-<p style="font-size:15px;margin-top:15px;background:rgba(0,0,0,0.5);display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #FFD700">📅 DEC 14 - MONDAY | 12 PM</p>
+<p style="font-size:15px;margin-top:15px;background:rgba(0,0,0,0.5);display:inline-block;padding:8px 16px;border-radius:20px;border:1px solid #FFD700">DEC 14 - MONDAY | 12 PM</p>
 <button class="btn" onclick="openDoor()">OPEN INVITATION ✨</button>
 <p style="font-size:13px;margin-top:10px;opacity:0.9">Tap to open the doors</p>
 </div>
@@ -63,9 +63,16 @@ body{background:#022E20;color:#4a2c00;text-align:center;overflow-x:hidden}
 <div class="door right"><div class="door-panel"><span style="font-size:36px">👑</span></div><div class="door-panel"><span style="font-size:28px;color:#FFD700">M</span></div><div style="display:flex;align-items:center;gap:10px"><span style="font-size:12px;letter-spacing:2px;color:#FFD700">MONIKA</span><div class="door-knob"></div></div></div>
 <div style="text-shadow:0 2px 10px #000"><h2 style="font-size:36px">Welcome 💛</h2><p>Yukesh ❤️ Monika</p></div>
 </div>
-<div class="card"><p style="letter-spacing:3px;font-size:12px;color:#034C36">WITH THE BLESSINGS OF</p><div class="divider"></div><div class="family-box"><b>Yukesh</b><br><span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span></div><div class="family-box"><b>Monika</b><br><span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span></div><div class="divider"></div><p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p><div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#e91e63;font-size:28px">❤️</span><br>Monika S</div><p style="margin-top:20px;font-size:12px;letter-spacing:1px">SCROLL TO DISCOVER OUR STORY 💛</p></div>
+<div class="card"><p style="letter-spacing:3px;font-size:12px;color:#034C36">WITH YOUR BLESSINGS</p><div class="divider"></div><div class="family-box"><b>Yukesh</b><br><span>S/o Mr. Siva Kumar<br>& Mrs. Priya</span></div><div class="family-box"><b>Monika</b><br><span>D/o Mr. Sukumar<br>& Mrs. Kavitha</span></div><div class="divider"></div><p style="font-size:14px;line-height:1.7;color:#5a3a00">With love, we invite you<br>to witness our engagement</p><div class="names" style="margin-top:14px">Yukesh SP<br><span style="color:#e91e63;font-size:28px">❤️</span><br>Monika S</div><p style="margin-top:20px;font-size:12px;letter-spacing:1px">SCROLL TO DISCOVER OUR STORY 💛</p></div>
 <div class="card"><h2>Together Forever ❤️</h2><img src="couple.jpg" class="couple-img"><p style="font-size:26px;font-weight:bold">Yukesh SP ❤️ Monika S</p><p style="line-height:1.6">Our journey begins here,<br>Kai korthu, vazhkai full-a serndhu nadakaporom ❤️</p><div class="kavidhai">எனக்காக பிறந்தவள் நீ,<br>உனக்காக வாழ்பவன் நான்,<br>இந்த பந்தம் தொடர,<br>உங்கள் ஆசிகள் வேண்டும்.</div></div>
-<div class="card"><h2>Our Special Date</h2><p>Scratch to reveal</p><div class="scratch" onclick="this.classList.add('revealed')"><div>DEC 14 - MONDAY<br>12 PM to 1:30 PM<br>📅 14.12.2026</div><div class="scratch-cover">✨ Scratch Here ✨</div></div><p><b>Yukesh SP ❤️ Monika S</b><br><a href="https://maps.app.goo.gl/8cRQCdro4wGRm4QM7" target="_blank">📍 View Location</a></p></div>
+
+<div class="card"><h2>Our Special Date</h2><p>Scratch to reveal 👆<br><small style="color:#888">Viral vachu theikavum</small></p>
+<div class="scratch">
+<div class="scratch-text">DEC 14 - MONDAY<br>12 PM to 1:30 PM<br><span style="background:#034C36;color:#FFD700;padding:4px 12px;border-radius:20px;display:inline-block;margin-top:6px">DEC 14 • 14.12.2026</span></div>
+<canvas id="scratchCanvas" width="280" height="130"></canvas>
+</div>
+<p><b>Yukesh SP ❤️ Monika S</b><br><a href="https://maps.app.goo.gl/8cRQCdro4wGRm4QM7" target="_blank">📍 View Location</a></p></div>
+
 <div class="card"><h2>Our Promise</h2><p style="font-size:50px">💍</p><p style="font-size:26px;font-weight:bold">Y ❤️ M</p><p>Two hearts, One fingerprint,<br>Forever together.</p></div>
 <div class="card" style="background:linear-gradient(135deg,#022E20,#065A40);color:#FFD700;border:2px solid #FFD700"><h2 style="color:#FFD700">💍 Engagement Countdown 💍</h2><p style="font-size:20px;margin-top:10px" id="countdown2">Loading...</p><p style="font-size:13px;opacity:0.8;margin-top:5px">Days : Hours : Mins : Secs</p></div>
 <p style="padding:20px;padding-bottom:90px;color:#FFD700;font-size:18px;font-weight:bold;text-shadow:0 0 10px #000">With Love ❤️<br>Yukesh ❤️ Monika</p>
@@ -85,6 +92,48 @@ function updateCount(){let now = new Date().getTime();let diff = target - now;if
 setInterval(updateCount,1000); updateCount();
 function createHearts(){let container = document.getElementById('hearts');let emojis = ['💛','💖','✨','❤️','💛','🌟'];for(let i=0;i<28;i++){let el = document.createElement('div');if(i % 2 === 0){el.className='heart';el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];el.style.fontSize = (12 + Math.random()*18)+'px';} else {el.className='glitter';el.style.width = (3+Math.random()*5)+'px';el.style.height = el.style.width;}el.style.left = Math.random()*100+'%';el.style.animationDuration = (4 + Math.random()*5)+'s';el.style.animationDelay = (Math.random()*5)+'s';container.appendChild(el);}}
 createHearts();
+
+// REAL SCRATCH - Viral vachu theikanum
+window.addEventListener('load', ()=>{
+  let canvas = document.getElementById('scratchCanvas');
+  if(!canvas) return;
+  let ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#c9a227';
+  ctx.fillRect(0,0,280,130);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 16px Georgia';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ SCRATCH HERE ✨', 140, 65);
+  ctx.font = '12px Georgia';
+  ctx.fillText('Viral vachu theikavum', 140, 85);
+  ctx.globalCompositeOperation = 'destination-out';
+  let isDrawing = false;
+  function getPos(e){
+    let rect = canvas.getBoundingClientRect();
+    let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height)};
+  }
+  function scratch(e){
+    if(!isDrawing) return;
+    e.preventDefault();
+    let p = getPos(e);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 18, 0, Math.PI*2);
+    ctx.fill();
+    // 50% thechita full-a clear aagidum
+    let data = ctx.getImageData(0,0,280,130).data;
+    let cleared = 0;
+    for(let i=3;i<data.length;i+=4){ if(data[i]===0) cleared++; }
+    if(cleared / (280*130) > 0.45){ canvas.style.transition='opacity .5s'; canvas.style.opacity='0'; setTimeout(()=>canvas.remove(),500); }
+  }
+  canvas.addEventListener('mousedown', e=>{isDrawing=true; scratch(e);});
+  canvas.addEventListener('mousemove', scratch);
+  canvas.addEventListener('mouseup', ()=>isDrawing=false);
+  canvas.addEventListener('touchstart', e=>{isDrawing=true; scratch(e);}, {passive:false});
+  canvas.addEventListener('touchmove', scratch, {passive:false});
+  canvas.addEventListener('touchend', ()=>isDrawing=false);
+});
 </script>
 </body>
 </html>
